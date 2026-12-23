@@ -1,0 +1,514 @@
+﻿{
+    "name":  "WhatsApp CRM Automation",
+    "nodes":  [
+                  {
+                      "parameters":  {
+                                         "rule":  {
+                                                      "interval":  [
+                                                                       {
+                                                                           "field":  "seconds"
+                                                                       }
+                                                                   ]
+                                                  }
+                                     },
+                      "type":  "n8n-nodes-base.scheduleTrigger",
+                      "typeVersion":  1.3,
+                      "position":  [
+                                       -256,
+                                       -144
+                                   ],
+                      "id":  "7cbcea29-f44e-4de2-bb9c-7dbf13f02813",
+                      "name":  "Schedule Trigger"
+                  },
+                  {
+                      "parameters":  {
+                                         "operation":  "select",
+                                         "table":  {
+                                                       "__rl":  true,
+                                                       "value":  "customers",
+                                                       "mode":  "list",
+                                                       "cachedResultName":  "customers"
+                                                   },
+                                         "limit":  5000,
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.mySql",
+                      "typeVersion":  2.5,
+                      "position":  [
+                                       -48,
+                                       -144
+                                   ],
+                      "id":  "ff8474da-0811-45d5-b871-376a9f3ff1ba",
+                      "name":  "Select rows from a table"
+                  },
+                  {
+                      "parameters":  {
+                                         "conditions":  {
+                                                            "options":  {
+                                                                            "caseSensitive":  true,
+                                                                            "leftValue":  "",
+                                                                            "typeValidation":  "loose",
+                                                                            "version":  3
+                                                                        },
+                                                            "conditions":  [
+                                                                               {
+                                                                                   "id":  "ca95d046-7d45-4b7b-ada0-431c96e97d83",
+                                                                                   "leftValue":  "={{ $json.whatsapp_sent.toString() }}",
+                                                                                   "rightValue":  "0",
+                                                                                   "operator":  {
+                                                                                                    "type":  "string",
+                                                                                                    "operation":  "equals",
+                                                                                                    "name":  "filter.operator.equals"
+                                                                                                }
+                                                                               }
+                                                                           ],
+                                                            "combinator":  "and"
+                                                        },
+                                         "looseTypeValidation":  true,
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.if",
+                      "typeVersion":  2.3,
+                      "position":  [
+                                       304,
+                                       -16
+                                   ],
+                      "id":  "a4c0a235-a64f-4d35-a139-744558e22811",
+                      "name":  "If"
+                  },
+                  {
+                      "parameters":  {
+                                         "operation":  "update",
+                                         "table":  {
+                                                       "__rl":  true,
+                                                       "value":  "customers",
+                                                       "mode":  "list",
+                                                       "cachedResultName":  "customers"
+                                                   },
+                                         "dataMode":  "defineBelow",
+                                         "columnToMatchOn":  "id",
+                                         "valueToMatchOn":  "={{ $(\u0027Edit Fields\u0027).item.json.customer_id }}",
+                                         "valuesToSend":  {
+                                                              "values":  [
+                                                                             {
+                                                                                 "column":  "whatsapp_sent",
+                                                                                 "value":  "1"
+                                                                             }
+                                                                         ]
+                                                          },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.mySql",
+                      "typeVersion":  2.5,
+                      "position":  [
+                                       928,
+                                       -16
+                                   ],
+                      "id":  "f34772d0-4f83-4bae-aff2-71c466488700",
+                      "name":  "Update rows in a table"
+                  },
+                  {
+                      "parameters":  {
+                                         "assignments":  {
+                                                             "assignments":  [
+                                                                                 {
+                                                                                     "id":  "bced9703-0adb-4acc-80d3-110d32cb5ebd",
+                                                                                     "name":  "customer_id",
+                                                                                     "value":  "={{ $json.id }}",
+                                                                                     "type":  "string"
+                                                                                 }
+                                                                             ]
+                                                         },
+                                         "includeOtherFields":  true,
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.set",
+                      "typeVersion":  3.5,
+                      "position":  [
+                                       544,
+                                       -32
+                                   ],
+                      "id":  "a38a05fc-54cf-45c7-90ce-494d83c5cd72",
+                      "name":  "Edit Fields"
+                  },
+                  {
+                      "parameters":  {
+                                         "rules":  {
+                                                       "values":  [
+                                                                      {
+                                                                          "conditions":  {
+                                                                                             "options":  {
+                                                                                                             "caseSensitive":  true,
+                                                                                                             "leftValue":  "",
+                                                                                                             "typeValidation":  "strict",
+                                                                                                             "version":  3
+                                                                                                         },
+                                                                                             "conditions":  [
+                                                                                                                {
+                                                                                                                    "leftValue":  "={{ $json.interested }}",
+                                                                                                                    "rightValue":  "Purchased",
+                                                                                                                    "operator":  {
+                                                                                                                                     "type":  "string",
+                                                                                                                                     "operation":  "equals"
+                                                                                                                                 },
+                                                                                                                    "id":  "6eacf217-6bb6-44b1-8bd8-dc461270f4d6"
+                                                                                                                }
+                                                                                                            ],
+                                                                                             "combinator":  "and"
+                                                                                         }
+                                                                      },
+                                                                      {
+                                                                          "conditions":  {
+                                                                                             "options":  {
+                                                                                                             "caseSensitive":  true,
+                                                                                                             "leftValue":  "",
+                                                                                                             "typeValidation":  "strict",
+                                                                                                             "version":  3
+                                                                                                         },
+                                                                                             "conditions":  [
+                                                                                                                {
+                                                                                                                    "id":  "de2320c0-3897-44e2-9a60-af5d38f6c039",
+                                                                                                                    "leftValue":  "={{ $json.interested }}",
+                                                                                                                    "rightValue":  "Purchased",
+                                                                                                                    "operator":  {
+                                                                                                                                     "type":  "string",
+                                                                                                                                     "operation":  "notEquals"
+                                                                                                                                 }
+                                                                                                                }
+                                                                                                            ],
+                                                                                             "combinator":  "and"
+                                                                                         }
+                                                                      }
+                                                                  ]
+                                                   },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.switch",
+                      "typeVersion":  3.4,
+                      "position":  [
+                                       144,
+                                       -144
+                                   ],
+                      "id":  "02fa373c-b24e-4e0e-9709-65cfbb7d2b1f",
+                      "name":  "Switch"
+                  },
+                  {
+                      "parameters":  {
+                                         "assignments":  {
+                                                             "assignments":  [
+                                                                                 {
+                                                                                     "id":  "77cd5031-3741-4e64-b05a-2f6f403aecd9",
+                                                                                     "name":  "customer_id",
+                                                                                     "value":  "={{ $json.id }}",
+                                                                                     "type":  "string"
+                                                                                 },
+                                                                                 {
+                                                                                     "id":  "64bc5740-34c4-4812-be09-1610fa731c85",
+                                                                                     "name":  "whatsapp_number",
+                                                                                     "value":  "={{ $json.whatsapp_number }}",
+                                                                                     "type":  "string"
+                                                                                 },
+                                                                                 {
+                                                                                     "id":  "58b4a823-6015-46fa-97d0-ea9bdc4bd4ca",
+                                                                                     "name":  "model_interested",
+                                                                                     "value":  "={{ $json.model_interested }}",
+                                                                                     "type":  "string"
+                                                                                 },
+                                                                                 {
+                                                                                     "id":  "74477824-5537-4d1a-b043-79ef137b0289",
+                                                                                     "name":  "interested",
+                                                                                     "value":  "={{ $json.interested }}",
+                                                                                     "type":  "string"
+                                                                                 },
+                                                                                 {
+                                                                                     "id":  "ccb2d922-72b7-4d4e-b7b9-2532405d7567",
+                                                                                     "name":  "message",
+                                                                                     "value":  "=नमस्ते {{ $json.name }} जी 👋\n\nSamsung Store से {{ $json.model_interested }} खरीदने के लिए आपका बहुत-बहुत धन्यवाद! ❤️\n\nहमें उम्मीद है कि आपका नया स्मार्टफोन आपको बहुत पसंद आएगा। 😊\n\nअगर आपको फोन सेटअप करने, डेटा ट्रांसफर करने या किसी भी तरह की सहायता की जरूरत हो, तो बेझिझक हमें WhatsApp पर मैसेज करें या कॉल करें।\n\nSamsung Store को चुनने के लिए आपका धन्यवाद! 🙏\n\nM/S KASHYAP ENTERPRISES\nSamsung Exclusive Store, Garhwa",
+                                                                                     "type":  "string"
+                                                                                 },
+                                                                                 {
+                                                                                     "id":  "725325b2-d547-459d-9ae1-a3c3bb6f603f",
+                                                                                     "name":  "name",
+                                                                                     "value":  "={{ $json.name }}",
+                                                                                     "type":  "string"
+                                                                                 }
+                                                                             ]
+                                                         },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.set",
+                      "typeVersion":  3.5,
+                      "position":  [
+                                       528,
+                                       -240
+                                   ],
+                      "id":  "edc02741-9536-479c-8439-adcc9af2744f",
+                      "name":  "Edit Fields1"
+                  },
+                  {
+                      "parameters":  {
+                                         "operation":  "update",
+                                         "table":  {
+                                                       "__rl":  true,
+                                                       "value":  "customers",
+                                                       "mode":  "list",
+                                                       "cachedResultName":  "customers"
+                                                   },
+                                         "dataMode":  "defineBelow",
+                                         "columnToMatchOn":  "id",
+                                         "valueToMatchOn":  "={{ $(\u0027Edit Fields1\u0027).item.json.customer_id }}",
+                                         "valuesToSend":  {
+                                                              "values":  [
+                                                                             {
+                                                                                 "column":  "whatsapp_sent",
+                                                                                 "value":  "1"
+                                                                             }
+                                                                         ]
+                                                          },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.mySql",
+                      "typeVersion":  2.5,
+                      "position":  [
+                                       944,
+                                       -256
+                                   ],
+                      "id":  "7983db51-5956-4c3f-9365-63110d997891",
+                      "name":  "Update rows in a table1"
+                  },
+                  {
+                      "parameters":  {
+                                         "conditions":  {
+                                                            "options":  {
+                                                                            "caseSensitive":  true,
+                                                                            "leftValue":  "",
+                                                                            "typeValidation":  "loose",
+                                                                            "version":  3
+                                                                        },
+                                                            "conditions":  [
+                                                                               {
+                                                                                   "id":  "ca95d046-7d45-4b7b-ada0-431c96e97d83",
+                                                                                   "leftValue":  "={{ $json.whatsapp_sent.toString() }}",
+                                                                                   "rightValue":  "0",
+                                                                                   "operator":  {
+                                                                                                    "type":  "string",
+                                                                                                    "operation":  "equals",
+                                                                                                    "name":  "filter.operator.equals"
+                                                                                                }
+                                                                               }
+                                                                           ],
+                                                            "combinator":  "and"
+                                                        },
+                                         "looseTypeValidation":  true,
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.if",
+                      "typeVersion":  2.3,
+                      "position":  [
+                                       304,
+                                       -224
+                                   ],
+                      "id":  "1aa16e09-8b4e-42a7-a98d-67b1f73fe803",
+                      "name":  "If1"
+                  },
+                  {
+                      "parameters":  {
+                                         "method":  "POST",
+                                         "url":  "https://example.com/api/send-message",
+                                         "sendBody":  true,
+                                         "bodyParameters":  {
+                                                                "parameters":  [
+                                                                                   {
+                                                                                       "name":  "phone",
+                                                                                       "value":  "={{ $json.whatsapp_number }}"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "message",
+                                                                                       "value":  "={{ $json.message }}"
+                                                                                   }
+                                                                               ]
+                                                            },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.httpRequest",
+                      "typeVersion":  4.5,
+                      "position":  [
+                                       720,
+                                       -240
+                                   ],
+                      "id":  "0595c063-6616-4664-ac77-53d9c0d0ac70",
+                      "name":  "HTTP Request1"
+                  },
+                  {
+                      "parameters":  {
+                                         "method":  "POST",
+                                         "url":  "https://example.com/api/send-message",
+                                         "sendBody":  true,
+                                         "bodyParameters":  {
+                                                                "parameters":  [
+                                                                                   {
+                                                                                       "name":  "phone",
+                                                                                       "value":  "={{ $json.whatsapp_number }}"
+                                                                                   },
+                                                                                   {
+                                                                                       "name":  "message",
+                                                                                       "value":  "={{ `नमस्ते ${$json.name} जी! 🙏\nM/s KASHYAP ENTERPRISES, Samsung Exclusive Store, Garhwa में आपका स्वागत है। 😊\nआपने Samsung ${$json.model_interested} के संबंध में enquiry की थी। 📱\nहम आपको इसके latest price, available offers और आसान EMI options की पूरी जानकारी प्रदान कर सकते हैं।\nयदि आपको किसी भी प्रकार की जानकारी चाहिए, तो इसी WhatsApp नंबर पर हमें reply करें।\nआपकी सहायता करना हमारे लिए खुशी की बात होगी। 😊\nधन्यवाद!\nM/s KASHYAP ENTERPRISES\nSamsung Exclusive Store, Garhwa` }}\n"
+                                                                                   }
+                                                                               ]
+                                                            },
+                                         "options":  {
+
+                                                     }
+                                     },
+                      "type":  "n8n-nodes-base.httpRequest",
+                      "typeVersion":  4.5,
+                      "position":  [
+                                       736,
+                                       -32
+                                   ],
+                      "id":  "d8b12246-51d8-4876-9ac9-227f6ac28640",
+                      "name":  "HTTP Request"
+                  }
+              ],
+    "connections":  {
+                        "Schedule Trigger":  {
+                                                 "main":  [
+                                                              [
+                                                                  {
+                                                                      "node":  "Select rows from a table",
+                                                                      "type":  "main",
+                                                                      "index":  0
+                                                                  }
+                                                              ]
+                                                          ]
+                                             },
+                        "Select rows from a table":  {
+                                                         "main":  [
+                                                                      [
+                                                                          {
+                                                                              "node":  "Switch",
+                                                                              "type":  "main",
+                                                                              "index":  0
+                                                                          }
+                                                                      ]
+                                                                  ]
+                                                     },
+                        "If":  {
+                                   "main":  [
+                                                [
+                                                    {
+                                                        "node":  "Edit Fields",
+                                                        "type":  "main",
+                                                        "index":  0
+                                                    }
+                                                ],
+                                                [
+
+                                                ]
+                                            ]
+                               },
+                        "Edit Fields":  {
+                                            "main":  [
+                                                         [
+                                                             {
+                                                                 "node":  "HTTP Request",
+                                                                 "type":  "main",
+                                                                 "index":  0
+                                                             }
+                                                         ]
+                                                     ]
+                                        },
+                        "Switch":  {
+                                       "main":  [
+                                                    [
+                                                        {
+                                                            "node":  "If1",
+                                                            "type":  "main",
+                                                            "index":  0
+                                                        }
+                                                    ],
+                                                    [
+                                                        {
+                                                            "node":  "If",
+                                                            "type":  "main",
+                                                            "index":  0
+                                                        }
+                                                    ]
+                                                ]
+                                   },
+                        "Edit Fields1":  {
+                                             "main":  [
+                                                          [
+                                                              {
+                                                                  "node":  "HTTP Request1",
+                                                                  "type":  "main",
+                                                                  "index":  0
+                                                              }
+                                                          ]
+                                                      ]
+                                         },
+                        "If1":  {
+                                    "main":  [
+                                                 [
+                                                     {
+                                                         "node":  "Edit Fields1",
+                                                         "type":  "main",
+                                                         "index":  0
+                                                     }
+                                                 ]
+                                             ]
+                                },
+                        "HTTP Request1":  {
+                                              "main":  [
+                                                           [
+                                                               {
+                                                                   "node":  "Update rows in a table1",
+                                                                   "type":  "main",
+                                                                   "index":  0
+                                                               }
+                                                           ]
+                                                       ]
+                                          },
+                        "HTTP Request":  {
+                                             "main":  [
+                                                          [
+                                                              {
+                                                                  "node":  "Update rows in a table",
+                                                                  "type":  "main",
+                                                                  "index":  0
+                                                              }
+                                                          ]
+                                                      ]
+                                         }
+                    },
+    "settings":  {
+                     "executionOrder":  "v1",
+                     "binaryMode":  "separate",
+                     "availableInMCP":  false
+                 },
+    "nodeGroups":  [
+
+                   ],
+    "tags":  [
+
+             ],
+    "active":  false
+}

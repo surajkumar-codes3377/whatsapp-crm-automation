@@ -1,0 +1,6 @@
+whatsapp-crm-workflow.json
+.env
+.env.*
+*.log
+node_modules/
+.vscode/
